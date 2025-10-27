@@ -31,6 +31,7 @@ ALLOWED_HOSTS = ["*"]
 # Application definition
 
 INSTALLED_APPS = [
+    'daphne',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -40,6 +41,7 @@ INSTALLED_APPS = [
     "recognition",
     "rest_framework",
     "corsheaders",
+    "channels",
 ]
 
 MIDDLEWARE = [
@@ -70,7 +72,8 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'face_attendance.wsgi.application'
+# WSGI_APPLICATION = 'face_attendance.wsgi.application'
+ASGI_APPLICATION = 'face_attendance.asgi.application'
 
 
 # Database
@@ -132,9 +135,22 @@ REST_FRAMEWORK = {
 }
 
 
+CHANNEL_LAYERS = {
+    'default': {
+        'BACKEND': 'channels_redis.core.RedisChannelLayer',
+        'CONFIG': {
+            'hosts': [('192.210.241.34', 6379)],
+        },
+    },
+}
+
+
 CORS_ALLOWED_ORIGINS = [
     "http://192.168.68.160:5173",
     "http://localhost:5173",
     "http://localhost:3001",
-    "http://192.168.68.161:5173"
+    "http://192.168.68.161:5173",
+    "http://localhost:3000",
+    "http://localhost:3001",
+    "http://127.0.0.1:3000",
 ]

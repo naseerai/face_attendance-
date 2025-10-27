@@ -12,7 +12,7 @@ RUN apt-get update && apt-get install -y \
     libopenblas-dev \
     liblapack-dev \
     libx11-dev \
-    libgl1-mesa-glx \
+    #libgl1-mesa-glx \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Python dependencies
@@ -23,4 +23,6 @@ RUN pip install --upgrade pip && pip install --no-cache-dir -r requirements.txt
 COPY . /code/
 
 # Default command: run your server on container startup (not during build!)
-CMD ["python", "manage.py", "runserver", "0.0.0.0:8001"]
+#CMD ["python", "manage.py", "runserver", "0.0.0.0:8001"]
+#CMD ["gunicorn", "face_attendance.wsgi:application", "--bind", "0.0.0.0:8002", "--workers", "3"]
+CMD ["daphne", "-b", "0.0.0.0", "-p", "8002", "face_attendance.asgi:application"]
